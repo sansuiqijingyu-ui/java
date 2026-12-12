@@ -1,0 +1,20 @@
+-- 本地 H2 预览示例数据（幂等：重复启动不会产生重复行）
+MERGE INTO fashion_item (title, category, size, condition_level, description, contact, status, create_time, update_time) KEY(title) VALUES
+('优衣库白色T恤', '上衣', 'M', '九成新', '纯棉基础款，只穿过两次，领口没有变形，适合内搭或单穿。', 'wx123456', '可交换', DATEADD('MINUTE', -15, CURRENT_TIMESTAMP), DATEADD('MINUTE', -15, CURRENT_TIMESTAMP)),
+('Nike运动鞋', '鞋子', '42', '八成新', '白色空军一号，鞋底轻微磨损，已经清洗过，原鞋盒还在。', 'qq888888', '可交换', DATEADD('MINUTE', -40, CURRENT_TIMESTAMP), DATEADD('MINUTE', -40, CURRENT_TIMESTAMP)),
+('Zara牛仔外套', '上衣', 'L', '九成新', '经典水洗蓝，春秋外搭刚刚好，纽扣齐全没有脱线。', 'phone13800138000', '可交换', DATEADD('HOUR', -2, CURRENT_TIMESTAMP), DATEADD('HOUR', -2, CURRENT_TIMESTAMP)),
+('Adidas连帽卫衣', '上衣', 'XL', '八成新', '灰色，校运会穿过几次，没有破洞，帽子抽绳完好。', 'wx_sport_lee', '可交换', DATEADD('HOUR', -5, CURRENT_TIMESTAMP), DATEADD('HOUR', -5, CURRENT_TIMESTAMP)),
+('Levis 511 牛仔裤', '裤子', '30', '九成新', '深蓝直筒版型，专柜购入，腰围买大了一点所以转出。', 'wx_denim_lin', '可交换', DATEADD('HOUR', -9, CURRENT_TIMESTAMP), DATEADD('HOUR', -9, CURRENT_TIMESTAMP)),
+('优衣库摇粒绒外套', '上衣', 'M', '全新', '双十一买大了一码，吊牌还没拆，抓绒材质很保暖。', 'qq515188', '可交换', DATEADD('DAY', -1, CURRENT_TIMESTAMP), DATEADD('DAY', -1, CURRENT_TIMESTAMP)),
+('Converse帆布鞋', '鞋子', '39', '八成新', '黑色高帮，鞋头有轻微开胶，已经用胶水粘好，不影响穿着。', 'wx_converse_mei', '可交换', DATEADD('DAY', -2, CURRENT_TIMESTAMP), DATEADD('DAY', -2, CURRENT_TIMESTAMP)),
+('学院风百褶裙', '裙子', 'S', '九成新', '藏青色，搭配毛衣很好看，实习后穿得少了。', 'wx_skirt_yu', '可交换', DATEADD('DAY', -3, CURRENT_TIMESTAMP), DATEADD('DAY', -3, CURRENT_TIMESTAMP)),
+('New Balance 574', '鞋子', '41', '九成新', '灰蓝配色，跑步通勤都合适，鞋垫刚换过新的。', 'qq20240808', '可交换', DATEADD('DAY', -4, CURRENT_TIMESTAMP), DATEADD('DAY', -4, CURRENT_TIMESTAMP)),
+('手工毛线围巾', '配饰', '均码', '全新', '宿舍手作，米白色羊毛线，柔软不扎脖子。', 'wx_knit_zz', '可交换', DATEADD('DAY', -6, CURRENT_TIMESTAMP), DATEADD('DAY', -6, CURRENT_TIMESTAMP)),
+('The North Face冲锋衣', '上衣', 'M', '八成新', '黑色三合一，防水层完好，内胆可拆，户外社团用很合适。', 'phone15900001111', '可交换', DATEADD('DAY', -8, CURRENT_TIMESTAMP), DATEADD('DAY', -8, CURRENT_TIMESTAMP)),
+('阿迪达斯运动短裤', '裤子', 'M', '九成新', '速干面料，两侧口袋带拉链，晨跑用很方便。', 'wx_run_2025', '可交换', DATEADD('DAY', -11, CURRENT_TIMESTAMP), DATEADD('DAY', -11, CURRENT_TIMESTAMP)),
+('帆布托特包', '配饰', '均码', '九成新', '米色大容量，能装下13寸笔记本，内袋和拉链都完好。', 'qq778899', '可交换', DATEADD('DAY', -14, CURRENT_TIMESTAMP), DATEADD('DAY', -14, CURRENT_TIMESTAMP)),
+('马丁靴', '鞋子', '40', '八成新', '棕色八孔，皮质有自然褶皱，鞋底防滑。', 'wx_boots_han', '已交换', DATEADD('DAY', -20, CURRENT_TIMESTAMP), DATEADD('DAY', -20, CURRENT_TIMESTAMP)),
+('优衣库HEATTECH保暖内衣', '上衣', 'M', '全新', '黑色，买重复了没有拆封，冬季宿舍必备。', 'wx_warm_gu', '已交换', DATEADD('DAY', -25, CURRENT_TIMESTAMP), DATEADD('DAY', -25, CURRENT_TIMESTAMP)),
+('贝雷帽', '配饰', '均码', '全新', '黑色羊毛贝雷帽，拍照用过一次，几乎全新。', 'qq336699', '已下架', DATEADD('DAY', -30, CURRENT_TIMESTAMP), DATEADD('DAY', -30, CURRENT_TIMESTAMP)),
+('宽松格子衬衫', '上衣', 'L', '七成新及以下', '红黑格纹，袖口有一点起球，适合当外套敞开穿。', 'wx_check_bo', '可交换', DATEADD('DAY', -40, CURRENT_TIMESTAMP), DATEADD('DAY', -40, CURRENT_TIMESTAMP)),
+('运动双肩包', '其他', '均码', '八成新', '黑色30L，可放球拍和水壶，拉链顺滑，肩带加厚。', 'phone13700002222', '可交换', DATEADD('DAY', -60, CURRENT_TIMESTAMP), DATEADD('DAY', -60, CURRENT_TIMESTAMP));

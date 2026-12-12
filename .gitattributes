@@ -1,0 +1,12 @@
+* text=auto
+*.java text
+*.html text
+*.css text
+*.sql text
+*.yml text
+*.md text
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.jpg binary
+*.svg text

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${item.title} + ' - 物品详情'">物品详情</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/common :: navbar('list')}"></nav>
+
+<main class="flex-grow-1">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <a th:href="@{/items}" class="btn btn-sm btn-outline-secondary">← 返回列表</a>
+                </div>
+
+                <article class="card detail-card">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h1 class="h4 mb-0" th:text="${item.title}">标题</h1>
+                        <span th:class="${item.status == '可交换' ? 'badge bg-success' : 'badge bg-secondary'}"
+                              th:text="${item.status}">状态</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <dl class="row mb-0 detail-list">
+                            <dt class="col-sm-3">分类</dt>
+                            <dd class="col-sm-9"><span class="badge badge-soft-green" th:text="${item.category}"></span></dd>
+
+                            <dt class="col-sm-3">尺码</dt>
+                            <dd class="col-sm-9" th:text="${item.size} ?: '未填写'"></dd>
+
+                            <dt class="col-sm-3">成色</dt>
+                            <dd class="col-sm-9"><span class="badge badge-soft-amber" th:text="${item.conditionLevel}"></span></dd>
+
+                            <dt class="col-sm-3">联系方式</dt>
+                            <dd class="col-sm-9" th:text="${item.contact}"></dd>
+                        </dl>
+
+                        <hr>
+
+                        <h2 class="h6 mb-2">详细描述</h2>
+                        <div class="description-box" th:text="${item.description} ?: '暂无描述'"></div>
+
+                        <p class="meta-text mt-3 mb-0">
+                            发布时间：<span th:text="${#temporals.format(item.createTime, 'yyyy-MM-dd HH:mm:ss')}"></span><br>
+                            更新时间：<span th:text="${#temporals.format(item.updateTime, 'yyyy-MM-dd HH:mm:ss')}"></span>
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-0 px-4 pb-4 pt-0">
+                        <div class="d-flex flex-wrap gap-2">
+                            <a th:href="@{/items/edit/{id}(id=${item.id})}" class="btn btn-warning">编辑</a>
+                            <form th:if="${item.status == '可交换'}"
+                                  th:action="@{/items/mark-swapped/{id}(id=${item.id})}"
+                                  method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-success">标记已交换</button>
+                            </form>
+                            <a th:href="@{/items/delete/{id}(id=${item.id})}" class="btn btn-danger"
+                               onclick="return confirm('确定删除吗？')">删除</a>
+                            <a th:href="@{/items}" class="btn btn-outline-secondary">返回列表</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

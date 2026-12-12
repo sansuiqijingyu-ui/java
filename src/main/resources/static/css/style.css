@@ -1,0 +1,351 @@
+:root {
+    --green-900: #1b5e20;
+    --green-800: #2e7d32;
+    --green-700: #388e3c;
+    --green-600: #43a047;
+    --green-100: #e8f5e9;
+    --green-50: #f4f9f4;
+    --ink: #21322a;
+    --muted: #6b7c72;
+    --page: #f5f8f5;
+    --radius: 16px;
+    --shadow-sm: 0 1px 2px rgba(27, 94, 32, .05), 0 6px 18px rgba(27, 94, 32, .06);
+    --shadow-lg: 0 14px 34px rgba(27, 94, 32, .14);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    padding-bottom: 1rem;
+}
+
+/* ---------- 导航 ---------- */
+.site-navbar {
+    background: linear-gradient(135deg, var(--green-800), var(--green-600));
+    box-shadow: 0 2px 14px rgba(27, 94, 32, .18);
+    padding: .75rem 0;
+}
+
+.site-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #fff;
+}
+
+.site-navbar .nav-link {
+    color: rgba(255, 255, 255, .88);
+    font-weight: 500;
+    border-radius: 999px;
+    padding: .38rem .95rem !important;
+    margin: .15rem .15rem;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.site-navbar .nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .16);
+}
+
+.site-navbar .nav-link.active {
+    color: var(--green-900);
+    background: #fff;
+}
+
+.site-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, .45);
+}
+
+/* ---------- 首页 hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 4.5rem 1.5rem;
+    background: linear-gradient(135deg, #e9f6ea 0%, #d5efd8 55%, #c3e6c6 100%);
+    box-shadow: var(--shadow-sm);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .45);
+}
+
+.hero::before {
+    width: 220px;
+    height: 220px;
+    top: -70px;
+    right: -50px;
+}
+
+.hero::after {
+    width: 140px;
+    height: 140px;
+    bottom: -60px;
+    left: -30px;
+    background: rgba(46, 125, 50, .08);
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--green-900);
+}
+
+.hero .lead {
+    color: #3f6346;
+    max-width: 620px;
+    margin: 1rem auto 1.8rem;
+}
+
+.hero .btn {
+    border-radius: 999px;
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 3rem 0 1.25rem;
+    padding-left: .9rem;
+    border-left: 4px solid var(--green-600);
+}
+
+.section-head h2 {
+    color: var(--green-900);
+    font-weight: 700;
+}
+
+/* ---------- 卡片 ---------- */
+.item-card {
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform .18s ease, box-shadow .18s ease;
+    overflow: hidden;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.item-card .card-title {
+    color: var(--green-900);
+    font-weight: 700;
+}
+
+/* ---------- 徽章 ---------- */
+.badge {
+    font-weight: 500;
+    padding: .4em .75em;
+    border-radius: 999px;
+}
+
+.badge-soft-green {
+    background: #dff0e1;
+    color: #1b5e20;
+}
+
+.badge-soft-amber {
+    background: #fff1d6;
+    color: #8a5a00;
+}
+
+/* ---------- 表格 ---------- */
+.table-card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    padding: .5rem .5rem 0;
+}
+
+.table thead th {
+    background: var(--green-50);
+    color: var(--green-900);
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 2px solid #d8ecd9;
+    padding: .85rem 1rem;
+}
+
+.table tbody td {
+    padding: .85rem 1rem;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background-color .12s ease;
+}
+
+.table tbody tr:hover {
+    background: #f7fbf7;
+}
+
+.empty-state {
+    background: #fff;
+    border: 1px dashed #cfe3d1;
+    border-radius: var(--radius);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state p {
+    font-size: 1.05rem;
+}
+
+/* ---------- 表单 ---------- */
+.form-card {
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    background: #fff;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #34503b;
+    font-size: .92rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: #d7e5d9;
+    padding: .6rem .85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--green-600);
+    box-shadow: 0 0 0 .2rem rgba(67, 160, 71, .18);
+}
+
+.form-text {
+    color: var(--muted);
+}
+
+.invalid-feedback.d-block {
+    color: #b3261e;
+    font-size: .85rem;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-success {
+    background: var(--green-700);
+    border-color: var(--green-700);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background: var(--green-800);
+    border-color: var(--green-800);
+}
+
+.btn-outline-success {
+    color: var(--green-700);
+    border-color: var(--green-600);
+}
+
+.btn-outline-success:hover {
+    background: var(--green-700);
+    border-color: var(--green-700);
+}
+
+.btn-warning {
+    color: #4a3200;
+}
+
+.btn-sm {
+    border-radius: 8px;
+}
+
+/* ---------- 详情页 ---------- */
+.detail-card {
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.detail-card .card-header {
+    background: linear-gradient(135deg, var(--green-800), var(--green-600));
+    color: #fff;
+    border: 0;
+    padding: 1.4rem 1.6rem;
+}
+
+.detail-card .card-header h1,
+.detail-card .card-header h2 {
+    font-weight: 700;
+}
+
+.detail-list dt {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: .9rem;
+}
+
+.detail-list dd {
+    margin-bottom: .85rem;
+    font-weight: 500;
+}
+
+.description-box {
+    background: var(--green-50);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    white-space: pre-wrap;
+    line-height: 1.75;
+}
+
+.meta-text {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+    background: #fff;
+    border-top: 1px solid #e3ece4;
+    color: var(--muted);
+    padding: 1.4rem 0;
+    margin-top: 3rem;
+    font-size: .9rem;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 575.98px) {
+    .hero {
+        padding: 3rem 1.1rem;
+        border-radius: 18px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section-head {
+        margin-top: 2.2rem;
+    }
+}
