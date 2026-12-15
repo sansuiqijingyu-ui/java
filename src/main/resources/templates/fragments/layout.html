@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, active, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="校园可持续时尚交换平台：发布闲置衣物鞋包，与同学交换，减少浪费，共建绿色校园。">
+    <title th:replace="${title}">校园时尚交换</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+
+<nav th:replace="~{fragments/common :: navbar(${active})}"></nav>
+<div th:replace="~{fragments/common :: flash}"></div>
+<main id="main-content" class="flex-grow-1" th:insert="${content}"></main>
+<footer th:replace="~{fragments/common :: footer}"></footer>
+
+<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
+<script th:inline="javascript">
+    // 删除等危险操作：带 data-confirm 的表单先弹确认框
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (form.matches('[data-confirm]') && !window.confirm(form.getAttribute('data-confirm'))) {
+            e.preventDefault();
+        }
+    });
+    // 成功提示条 6 秒后自动淡出
+    var flash = document.querySelector('.flash-alert');
+    if (flash) {
+        setTimeout(function () {
+            if (window.bootstrap) { bootstrap.Alert.getOrCreateInstance(flash).close(); }
+        }, 6000);
+    }
+    // 描述字数实时统计
+    var desc = document.getElementById('description');
+    var descCount = document.getElementById('descCount');
+    if (desc && descCount) {
+        var sync = function () { descCount.textContent = desc.value.length; };
+        desc.addEventListener('input', sync);
+        sync();
+    }
+</script>
+</body>
+</html>

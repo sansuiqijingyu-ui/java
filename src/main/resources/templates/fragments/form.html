@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 新增 / 编辑共用表单：isEdit 为 true 时多一个状态字段 -->
+<form th:fragment="itemForm(isEdit)" th:action="${isEdit} ? @{/items/edit/{id}(id=${item.id})} : @{/items/add}"
+      th:object="${item}" method="post" class="item-form">
+    <input type="hidden" th:field="*{id}" th:if="${isEdit}">
+
+    <div class="mb-3">
+        <label class="form-label" for="title">标题 <span class="text-danger">*</span></label>
+        <input type="text" id="title" th:field="*{title}"
+               th:classappend="${#fields.hasErrors('title')} ? 'is-invalid'"
+               class="form-control" placeholder="例如：优衣库白色T恤" maxlength="100" required>
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="category">分类 <span class="text-danger">*</span></label>
+            <select id="category" th:field="*{category}"
+                    th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'"
+                    class="form-select" required>
+                <option value="">请选择</option>
+                <option value="上衣">上衣</option>
+                <option value="裤子">裤子</option>
+                <option value="裙子">裙子</option>
+                <option value="鞋子">鞋子</option>
+                <option value="配饰">配饰</option>
+                <option value="其他">其他</option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="size">尺码</label>
+            <input type="text" id="size" th:field="*{size}" class="form-control"
+                   placeholder="如 S / M / L / 42">
+            <div class="form-text">不填会显示「均码」</div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label" for="conditionLevel">成色 <span class="text-danger">*</span></label>
+            <select id="conditionLevel" th:field="*{conditionLevel}"
+                    th:classappend="${#fields.hasErrors('conditionLevel')} ? 'is-invalid'"
+                    class="form-select" required>
+                <option value="">请选择</option>
+                <option value="全新">全新</option>
+                <option value="九成新">九成新</option>
+                <option value="八成新">八成新</option>
+                <option value="七成新及以下">七成新及以下</option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('conditionLevel')}" th:errors="*{conditionLevel}"></div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label d-flex justify-content-between" for="description">
+            <span>详细描述</span>
+            <span class="form-text mb-0"><span id="descCount">0</span> / 500</span>
+        </label>
+        <textarea id="description" th:field="*{description}" class="form-control" rows="4"
+                  maxlength="500" placeholder="颜色、品牌、购买时间、瑕疵说明等"></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-7 mb-4">
+            <label class="form-label" for="contact">联系方式 <span class="text-danger">*</span></label>
+            <input type="text" id="contact" th:field="*{contact}"
+                   th:classappend="${#fields.hasErrors('contact')} ? 'is-invalid'"
+                   class="form-control" placeholder="微信号 / 手机号 / QQ" maxlength="100" required>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('contact')}" th:errors="*{contact}"></div>
+        </div>
+        <div class="col-md-5 mb-4" th:if="${isEdit}">
+            <label class="form-label" for="status">状态</label>
+            <select id="status" th:field="*{status}" class="form-select">
+                <option value="可交换">可交换</option>
+                <option value="已交换">已交换</option>
+                <option value="已下架">已下架</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 form-actions">
+        <button type="submit" class="btn btn-success px-4" th:text="${isEdit} ? '保存修改' : '发布'">提交</button>
+        <a th:href="${isEdit} ? @{/items/view/{id}(id=${item.id})} : @{/items}" class="btn btn-outline-secondary">取消</a>
+    </div>
+</form>
+
+</body>
+</html>

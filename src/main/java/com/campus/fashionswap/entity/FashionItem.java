@@ -9,6 +9,10 @@ import java.time.LocalDateTime;
 @Table(name = "fashion_item")
 public class FashionItem {
 
+    public static final String STATUS_AVAILABLE = "可交换";
+    public static final String STATUS_SWAPPED = "已交换";
+    public static final String STATUS_OFF_SHELF = "已下架";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -31,7 +35,7 @@ public class FashionItem {
     @NotBlank(message = "联系方式不能为空")
     private String contact;
 
-    private String status = "可交换"; // 可交换 / 已交换 / 已下架
+    private String status = STATUS_AVAILABLE; // 可交换 / 已交换 / 已下架
 
     @Column(updatable = false)
     private LocalDateTime createTime;

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 物品卡片：列表页 / 首页复用 -->
+<article th:fragment="card(item)" class="card item-card h-100" th:attr="data-cat=${item.category}">
+    <div class="item-visual">
+        <span class="item-visual-icon" th:insert="~{fragments/icons :: category(${item.category})}"></span>
+        <span class="badge item-condition" th:text="${item.conditionLevel}">成色</span>
+        <span class="badge item-status" th:if="${item.status != '可交换'}"
+              th:text="${item.status}">状态</span>
+    </div>
+    <div class="card-body d-flex flex-column">
+        <h3 class="card-title h5 mb-2" th:text="${item.title}">标题</h3>
+        <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <span class="badge badge-soft-green" th:text="${item.category}">分类</span>
+            <span class="item-meta" th:text="${item.size} ?: '均码'">尺码</span>
+        </div>
+        <p class="card-text text-muted small flex-grow-1 mb-3"
+           th:text="${#strings.abbreviate(item.description, 50)}">描述</p>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <a th:href="@{/items/view/{id}(id=${item.id})}"
+               class="btn btn-outline-success btn-sm flex-grow-1">查看详情</a>
+            <a th:href="@{/items/edit/{id}(id=${item.id})}" class="btn btn-soft btn-sm"
+               th:aria-label="|编辑 ${item.title}|">编辑</a>
+            <form th:action="@{/items/delete/{id}(id=${item.id})}" method="post"
+                  th:data-confirm="|确定删除「${item.title}」吗？删除后无法恢复。|">
+                <button type="submit" class="btn btn-soft-danger btn-sm"
+                        th:aria-label="|删除 ${item.title}|">删除</button>
+            </form>
+        </div>
+    </div>
+</article>
+
+</body>
+</html>

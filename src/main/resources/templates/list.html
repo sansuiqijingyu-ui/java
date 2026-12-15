@@ -1,92 +1,72 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, 'list', ~{::main})}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>物品列表 - 校园时尚交换</title>
-    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
-    <link rel="stylesheet" th:href="@{/vendor/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>全部物品 · 校园时尚交换</title>
 </head>
-<body class="d-flex flex-column min-vh-100">
-<nav th:replace="~{fragments/common :: navbar('list')}"></nav>
+<body>
+<main>
+    <div class="container py-4 py-lg-5">
 
-<main class="flex-grow-1">
-    <div class="container py-4">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-            <h1 class="h3 mb-0">全部交换物品</h1>
+            <div>
+                <h1 class="h3 mb-1">全部交换物品</h1>
+                <p class="text-muted small mb-0">
+                    共 <strong th:text="${#lists.size(items)}">0</strong> 件
+                    <span th:if="${keyword != null}"> · 标题含「<span th:text="${keyword}"></span>」</span>
+                    <span th:if="${selectedCategory != null}"> · 分类「<span th:text="${selectedCategory}"></span>」</span>
+                    <span th:if="${selectedStatus != null}"> · 状态「<span th:text="${selectedStatus}"></span>」</span>
+                </p>
+            </div>
             <a class="btn btn-success" th:href="@{/items/add}">+ 发布新物品</a>
         </div>
 
-        <form method="get" th:action="@{/items}" class="mb-4">
-            <div class="input-group">
-                <input type="text" name="keyword" class="form-control" placeholder="搜索标题..."
-                       th:value="${keyword}" aria-label="搜索标题">
-                <button class="btn btn-success" type="submit">搜索</button>
-                <a th:href="@{/items}" class="btn btn-outline-secondary">重置</a>
-            </div>
-            <div class="form-text mt-1" th:if="${keyword != null and !keyword.isEmpty()}"
-                 th:text="|搜索：${keyword}|"></div>
-        </form>
-
-        <div class="table-card">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>标题</th>
-                        <th>分类</th>
-                        <th>成色</th>
-                        <th>状态</th>
-                        <th>联系方式</th>
-                        <th>发布时间</th>
-                        <th>操作</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="item : ${items}">
-                        <td class="text-muted" th:text="${item.id}">1</td>
-                        <td class="fw-semibold" th:text="${item.title}">标题</td>
-                        <td><span class="badge badge-soft-green" th:text="${item.category}">分类</span></td>
-                        <td><span class="badge badge-soft-amber" th:text="${item.conditionLevel}">成色</span></td>
-                        <td>
-                            <span th:class="${item.status == '可交换' ? 'badge bg-success' : 'badge bg-secondary'}"
-                                  th:text="${item.status}">状态</span>
-                        </td>
-                        <td th:text="${item.contact}">联系</td>
-                        <td class="text-muted small"
-                            th:text="${#temporals.format(item.createTime, 'yyyy-MM-dd HH:mm')}">时间</td>
-                        <td>
-                            <div class="d-flex flex-wrap gap-1">
-                                <a th:href="@{/items/view/{id}(id=${item.id})}" class="btn btn-sm btn-info text-white">查看</a>
-                                <a th:href="@{/items/edit/{id}(id=${item.id})}" class="btn btn-sm btn-warning">编辑</a>
-                                <a th:href="@{/items/delete/{id}(id=${item.id})}" class="btn btn-sm btn-danger"
-                                   onclick="return confirm('确定删除吗？')">删除</a>
-                                <form th:if="${item.status == '可交换'}"
-                                      th:action="@{/items/mark-swapped/{id}(id=${item.id})}"
-                                      method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-sm btn-outline-success">标记已交换</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr th:if="${items.isEmpty()}">
-                        <td colspan="8">
-                            <div class="empty-state border-0 shadow-none my-2">
-                                <p class="mb-2">没有找到符合条件的物品</p>
-                                <a class="btn btn-success btn-sm" th:href="@{/items/add}">去发布一个</a>
-                            </div>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
+        <div class="filter-card mb-4">
+            <form method="get" th:action="@{/items}" class="row g-2 align-items-center mb-3">
+                <div class="col-12 col-md">
+                    <input type="text" name="keyword" class="form-control" placeholder="搜索标题，如：卫衣、牛仔裤..."
+                           th:value="${keyword}" aria-label="搜索标题">
+                </div>
+                <div class="col-auto">
+                    <select name="status" class="form-select" aria-label="按状态筛选">
+                        <option value="">全部状态</option>
+                        <option value="可交换" th:selected="${selectedStatus == '可交换'}">可交换</option>
+                        <option value="已交换" th:selected="${selectedStatus == '已交换'}">已交换</option>
+                        <option value="已下架" th:selected="${selectedStatus == '已下架'}">已下架</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-success" type="submit">搜索</button>
+                </div>
+                <div class="col-auto" th:if="${keyword != null or selectedCategory != null or selectedStatus != null}">
+                    <a th:href="@{/items}" class="btn btn-outline-secondary">重置</a>
+                </div>
+            </form>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="chip" th:classappend="${selectedCategory == null} ? 'active'"
+                   th:href="@{/items(keyword=${keyword}, status=${selectedStatus})}">全部分类</a>
+                <a class="chip" th:each="cat : ${categories}"
+                   th:classappend="${selectedCategory == cat} ? 'active'"
+                   th:href="@{/items(keyword=${keyword}, category=${cat}, status=${selectedStatus})}"
+                   th:text="${cat}">分类</a>
             </div>
         </div>
+
+        <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4" th:if="${!items.isEmpty()}">
+            <div class="col" th:each="item : ${items}">
+                <div th:replace="~{fragments/item :: card(${item})}"></div>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${items.isEmpty()}">
+            <p class="mb-2">没有找到符合条件的物品</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a class="btn btn-outline-secondary btn-sm" th:href="@{/items}">清除筛选</a>
+                <a class="btn btn-success btn-sm" th:href="@{/items/add}">去发布一个</a>
+            </div>
+        </div>
+
     </div>
 </main>
-
-<footer th:replace="~{fragments/common :: footer}"></footer>
-<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
 </body>
 </html>

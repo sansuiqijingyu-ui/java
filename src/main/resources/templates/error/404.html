@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, 'list', ~{::main})}">
+<head>
+    <title>页面不存在 · 校园时尚交换</title>
+</head>
+<body>
+<main>
+    <div class="container py-5">
+        <div class="empty-state mx-auto" style="max-width: 520px;">
+            <h1 class="h3">没有找到这件物品</h1>
+            <p class="mb-4">它可能已被删除，或者链接不对。</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a class="btn btn-success" th:href="@{/items}">浏览全部物品</a>
+                <a class="btn btn-outline-secondary" th:href="@{/}">回首页</a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

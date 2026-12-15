@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 分类图标：线性风格，按分类切换，全部内联无外部请求 -->
+<svg th:fragment="category(cat)" class="cat-icon" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true" th:switch="${cat}">
+  <g th:case="'上衣'">
+    <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+  </g>
+  <g th:case="'裤子'">
+    <path d="M8 3h8v18h-3.6L12 12l-.4 9H8z"/>
+    <path d="M8 6.5h8"/>
+  </g>
+  <g th:case="'裙子'">
+    <path d="M9 3h6l1 3-1.8 2.5L17 15a3.5 3.5 0 0 1-3.5 4.5h-3A3.5 3.5 0 0 1 7 15l2.8-6.5L8 6z"/>
+    <path d="M9 8h6"/>
+  </g>
+  <g th:case="'鞋子'">
+    <path d="M2.5 17.5V9l4.5 1 2.5 3 6.5 1.5c2.6.6 4.5 1.6 5.5 3z"/>
+    <path d="M2.5 17.5h19v2.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1z"/>
+    <path d="M7 14.5h3"/>
+  </g>
+  <g th:case="'配饰'">
+    <path d="M6 7V6a4 4 0 0 1 12 0v1"/>
+    <path d="M4 7h16l1.2 13a1.5 1.5 0 0 1-1.5 1.6H4.3A1.5 1.5 0 0 1 2.8 20z"/>
+  </g>
+  <g th:case="'其他'">
+    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+    <path d="m3.3 7 8.7 5 8.7-5"/>
+    <path d="M12 22V12"/>
+  </g>
+</svg>
+
+<!-- 叶子图标（导航/页脚 Logo） -->
+<svg th:fragment="leaf" class="leaf-icon" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+     aria-hidden="true">
+  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+</svg>
+
+</body>
+</html>

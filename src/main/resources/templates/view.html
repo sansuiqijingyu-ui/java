@@ -1,75 +1,80 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, 'list', ~{::main})}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${item.title} + ' - 物品详情'">物品详情</title>
-    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
-    <link rel="stylesheet" th:href="@{/vendor/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title th:text="${item.title} + ' · 物品详情'">物品详情</title>
 </head>
-<body class="d-flex flex-column min-vh-100">
-<nav th:replace="~{fragments/common :: navbar('list')}"></nav>
-
-<main class="flex-grow-1">
-    <div class="container py-4">
+<body>
+<main>
+    <div class="container py-4 py-lg-5">
         <div class="row justify-content-center">
-            <div class="col-lg-9">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                    <a th:href="@{/items}" class="btn btn-sm btn-outline-secondary">← 返回列表</a>
-                </div>
+            <div class="col-lg-10 col-xl-9">
 
-                <article class="card detail-card">
-                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <h1 class="h4 mb-0" th:text="${item.title}">标题</h1>
-                        <span th:class="${item.status == '可交换' ? 'badge bg-success' : 'badge bg-secondary'}"
-                              th:text="${item.status}">状态</span>
-                    </div>
-                    <div class="card-body p-4">
-                        <dl class="row mb-0 detail-list">
-                            <dt class="col-sm-3">分类</dt>
-                            <dd class="col-sm-9"><span class="badge badge-soft-green" th:text="${item.category}"></span></dd>
+                <nav aria-label="面包屑" class="mb-3">
+                    <ol class="breadcrumb small mb-0">
+                        <li class="breadcrumb-item"><a th:href="@{/}">首页</a></li>
+                        <li class="breadcrumb-item"><a th:href="@{/items}">全部物品</a></li>
+                        <li class="breadcrumb-item active" th:text="${item.title}">标题</li>
+                    </ol>
+                </nav>
 
-                            <dt class="col-sm-3">尺码</dt>
-                            <dd class="col-sm-9" th:text="${item.size} ?: '未填写'"></dd>
+                <article class="card detail-card" th:attr="data-cat=${item.category}">
+                    <div class="row g-0">
+                        <div class="col-md-5 detail-visual">
+                            <span class="detail-visual-icon" th:insert="~{fragments/icons :: category(${item.category})}"></span>
+                            <div class="detail-visual-badges">
+                                <span class="badge item-condition" th:text="${item.conditionLevel}">成色</span>
+                                <span class="badge item-status is-available" th:if="${item.status == '可交换'}"
+                                      th:text="${item.status}">状态</span>
+                                <span class="badge item-status" th:if="${item.status != '可交换'}"
+                                      th:text="${item.status}">状态</span>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body p-4">
+                                <h1 class="h3 mb-3" th:text="${item.title}">标题</h1>
 
-                            <dt class="col-sm-3">成色</dt>
-                            <dd class="col-sm-9"><span class="badge badge-soft-amber" th:text="${item.conditionLevel}"></span></dd>
+                                <dl class="row detail-list mb-0">
+                                    <dt class="col-4">分类</dt>
+                                    <dd class="col-8"><span class="badge badge-soft-green" th:text="${item.category}"></span></dd>
+                                    <dt class="col-4">尺码</dt>
+                                    <dd class="col-8" th:text="${item.size} ?: '均码'"></dd>
+                                    <dt class="col-4">成色</dt>
+                                    <dd class="col-8" th:text="${item.conditionLevel}"></dd>
+                                    <dt class="col-4">发布时间</dt>
+                                    <dd class="col-8" th:text="${#temporals.format(item.createTime, 'yyyy-MM-dd HH:mm')}"></dd>
+                                    <dt class="col-4">更新时间</dt>
+                                    <dd class="col-8" th:text="${#temporals.format(item.updateTime, 'yyyy-MM-dd HH:mm')}"></dd>
+                                </dl>
 
-                            <dt class="col-sm-3">联系方式</dt>
-                            <dd class="col-sm-9" th:text="${item.contact}"></dd>
-                        </dl>
+                                <h2 class="h6 mt-4 mb-2">详细描述</h2>
+                                <div class="description-box" th:text="${item.description} ?: '暂无描述'"></div>
 
-                        <hr>
+                                <div class="contact-box mt-4">
+                                    <p class="small text-muted mb-1">想交换？联系 TA：</p>
+                                    <p class="h5 mb-0" th:text="${item.contact}">联系方式</p>
+                                </div>
 
-                        <h2 class="h6 mb-2">详细描述</h2>
-                        <div class="description-box" th:text="${item.description} ?: '暂无描述'"></div>
-
-                        <p class="meta-text mt-3 mb-0">
-                            发布时间：<span th:text="${#temporals.format(item.createTime, 'yyyy-MM-dd HH:mm:ss')}"></span><br>
-                            更新时间：<span th:text="${#temporals.format(item.updateTime, 'yyyy-MM-dd HH:mm:ss')}"></span>
-                        </p>
-                    </div>
-                    <div class="card-footer bg-white border-0 px-4 pb-4 pt-0">
-                        <div class="d-flex flex-wrap gap-2">
-                            <a th:href="@{/items/edit/{id}(id=${item.id})}" class="btn btn-warning">编辑</a>
-                            <form th:if="${item.status == '可交换'}"
-                                  th:action="@{/items/mark-swapped/{id}(id=${item.id})}"
-                                  method="post" class="d-inline">
-                                <button type="submit" class="btn btn-outline-success">标记已交换</button>
-                            </form>
-                            <a th:href="@{/items/delete/{id}(id=${item.id})}" class="btn btn-danger"
-                               onclick="return confirm('确定删除吗？')">删除</a>
-                            <a th:href="@{/items}" class="btn btn-outline-secondary">返回列表</a>
+                                <div class="d-flex flex-wrap gap-2 mt-4">
+                                    <form th:if="${item.status == '可交换'}"
+                                          th:action="@{/items/mark-swapped/{id}(id=${item.id})}" method="post">
+                                        <button type="submit" class="btn btn-success">标记已交换</button>
+                                    </form>
+                                    <a th:href="@{/items/edit/{id}(id=${item.id})}" class="btn btn-soft">编辑</a>
+                                    <form th:action="@{/items/delete/{id}(id=${item.id})}" method="post"
+                                          th:data-confirm="|确定删除「${item.title}」吗？删除后无法恢复。|">
+                                        <button type="submit" class="btn btn-soft-danger">删除</button>
+                                    </form>
+                                    <a th:href="@{/items}" class="btn btn-outline-secondary ms-auto">返回列表</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </article>
+
             </div>
         </div>
     </div>
 </main>
-
-<footer th:replace="~{fragments/common :: footer}"></footer>
-<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
 </body>
 </html>

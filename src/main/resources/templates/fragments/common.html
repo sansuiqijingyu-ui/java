@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<nav th:fragment="navbar(active)" class="navbar navbar-expand-lg navbar-dark site-navbar sticky-top">
+<nav th:fragment="navbar(active)" class="navbar navbar-expand-lg site-navbar sticky-top">
     <div class="container">
-        <a class="navbar-brand" th:href="@{/}">🌿 校园时尚交换</a>
+        <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/}">
+            <svg th:replace="~{fragments/icons :: leaf}"></svg>
+            <span>校园时尚交换</span>
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="切换导航">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
                 <li class="nav-item">
                     <a class="nav-link" th:classappend="${active == 'home'} ? 'active'" th:href="@{/}">首页</a>
                 </li>
@@ -20,15 +23,37 @@
                 <li class="nav-item">
                     <a class="nav-link" th:classappend="${active == 'add'} ? 'active'" th:href="@{/items/add}">发布交换</a>
                 </li>
+                <li class="nav-item d-none d-lg-block ms-2">
+                    <a class="btn btn-nav" th:href="@{/items/add}">让闲置焕发新生</a>
+                </li>
             </ul>
         </div>
     </div>
 </nav>
 
+<!-- 操作结果提示条（flash message） -->
+<div th:fragment="flash" th:if="${message}" class="container flash-wrap">
+    <div th:classappend="${messageType == 'warning'} ? 'alert-warning' : 'alert-success'"
+         class="alert alert-dismissible fade show flash-alert" role="alert">
+        <span th:text="${message}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
+    </div>
+</div>
+
 <footer th:fragment="footer" class="site-footer">
-    <div class="container text-center">
-        <p class="mb-0">校园可持续时尚交换平台 · 让闲置焕发新生</p>
-        <p class="mb-0 small">JavaEE 期中项目</p>
+    <div class="container">
+        <div class="row gy-3 align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="mb-1 fw-semibold d-flex align-items-center justify-content-center justify-content-md-start gap-2">
+                    <svg th:replace="~{fragments/icons :: leaf}"></svg>
+                    校园可持续时尚交换平台
+                </p>
+                <p class="mb-0 small">让闲置焕发新生 · 少买一件，多交换一次</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end small text-muted">
+                JavaEE 期中项目 · Spring Boot + JPA + Thymeleaf
+            </div>
+        </div>
     </div>
 </footer>
 

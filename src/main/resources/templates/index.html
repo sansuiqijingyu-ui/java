@@ -1,58 +1,103 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, 'home', ~{::main})}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>校园可持续时尚交换平台</title>
-    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
-    <link rel="stylesheet" th:href="@{/vendor/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>让闲置焕发新生 · 校园时尚交换</title>
 </head>
-<body class="d-flex flex-column min-vh-100">
-<nav th:replace="~{fragments/common :: navbar('home')}"></nav>
+<body>
+<main>
+    <div class="container py-4 py-lg-5">
 
-<main class="flex-grow-1">
-    <div class="container py-4">
-        <section class="hero text-center">
-            <h1 class="display-5">让闲置焕发新生</h1>
-            <p class="lead">校园可持续时尚交换平台 —— 交换衣服、鞋子、配饰，减少浪费，绿色校园。</p>
-            <div class="d-flex justify-content-center gap-2 flex-wrap">
-                <a class="btn btn-success btn-lg px-4" th:href="@{/items/add}">立即发布</a>
-                <a class="btn btn-outline-success btn-lg px-4" th:href="@{/items}">浏览物品</a>
+        <section class="hero">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7 text-center text-lg-start">
+                    <span class="hero-eyebrow">校园 · 可持续 · 时尚循环</span>
+                    <h1 class="hero-title">让闲置的衣物<br>遇见下一位主人</h1>
+                    <p class="hero-sub">交换衣服、鞋子、配饰，让每件物品都被充分利用。少买一件，多交换一次，共建绿色校园。</p>
+                    <div class="d-flex justify-content-center justify-content-lg-start gap-2 flex-wrap">
+                        <a class="btn btn-success btn-lg px-4" th:href="@{/items/add}">立即发布</a>
+                        <a class="btn btn-outline-success btn-lg px-4" th:href="@{/items}">浏览物品</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-num" th:text="${stats.available}">0</span>
+                            <span class="stat-label">待交换物品</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num" th:text="${stats.swapped}">0</span>
+                            <span class="stat-label">交换成功</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num" th:text="${stats.total}">0</span>
+                            <span class="stat-label">累计发布</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <div class="section-head">
-            <h2 class="h4 mb-0">最新可交换物品</h2>
-            <span class="text-muted small" th:if="${items != null}"
-                  th:text="|共 ${#lists.size(items)} 件|"></span>
-        </div>
-
-        <div class="row g-4" th:if="${items != null and !items.isEmpty()}">
-            <div class="col-sm-6 col-lg-4" th:each="item : ${items}">
-                <article class="card item-card h-100">
-                    <div class="card-body d-flex flex-column">
-                        <h3 class="card-title h5" th:text="${item.title}">标题</h3>
-                        <div class="mb-2">
-                            <span class="badge badge-soft-green" th:text="${item.category}">分类</span>
-                            <span class="badge badge-soft-amber" th:text="${item.conditionLevel}">成色</span>
-                        </div>
-                        <p class="card-text text-muted small flex-grow-1"
-                           th:text="${#strings.abbreviate(item.description, 60)}">描述</p>
-                        <a th:href="@{/items/view/{id}(id=${item.id})}" class="btn btn-outline-success btn-sm">查看详情</a>
-                    </div>
-                </article>
+        <section class="section">
+            <div class="section-head">
+                <h2>按分类浏览</h2>
             </div>
-        </div>
+            <div class="row g-3 row-cols-3 row-cols-md-6">
+                <div class="col" th:each="cat : ${categories}">
+                    <a class="category-tile" th:href="@{/items(category=${cat})}" th:attr="data-cat=${cat}">
+                        <span th:insert="~{fragments/icons :: category(${cat})}"></span>
+                        <span th:text="${cat}">分类</span>
+                    </a>
+                </div>
+            </div>
+        </section>
 
-        <div class="empty-state" th:if="${items == null or items.isEmpty()}">
-            <p class="mb-2">暂时还没有可交换的物品</p>
-            <a class="btn btn-success btn-sm" th:href="@{/items/add}">发布第一个</a>
-        </div>
+        <section class="section">
+            <div class="section-head">
+                <h2>最新可交换</h2>
+                <a th:href="@{/items}" class="see-all">查看全部</a>
+            </div>
+            <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-3" th:if="${!latestItems.isEmpty()}">
+                <div class="col" th:each="item : ${latestItems}">
+                    <div th:replace="~{fragments/item :: card(${item})}"></div>
+                </div>
+            </div>
+            <div class="empty-state" th:if="${latestItems.isEmpty()}">
+                <p class="mb-2">暂时还没有可交换的物品</p>
+                <a class="btn btn-success btn-sm" th:href="@{/items/add}">发布第一个</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-head">
+                <h2>交换很简单</h2>
+            </div>
+            <div class="row g-4 row-cols-1 row-cols-md-3">
+                <div class="col">
+                    <div class="step-card">
+                        <span class="step-num">01</span>
+                        <h3 class="h6 mb-1">发布你的闲置</h3>
+                        <p class="text-muted small mb-0">写清成色和尺码，1 分钟发布一件闲置衣物。</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="step-card">
+                        <span class="step-num">02</span>
+                        <h3 class="h6 mb-1">挑中心仪好物</h3>
+                        <p class="text-muted small mb-0">按分类和成色浏览，看到喜欢的直接联系对方。</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="step-card">
+                        <span class="step-num">03</span>
+                        <h3 class="h6 mb-1">见面完成交换</h3>
+                        <p class="text-muted small mb-0">校内面对面交换，确认后标记「已交换」，绿色又安心。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
 </main>
-
-<footer th:replace="~{fragments/common :: footer}"></footer>
-<script th:src="@{/vendor/bootstrap.bundle.min.js}"></script>
 </body>
 </html>
